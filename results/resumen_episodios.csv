@@ -1,0 +1,7 @@
+incidente,rep,inyeccion,restauracion,primera_evidencia_s,sondeos_fallidos_disp,presupuesto_disp_%,sondeos_no_satisf_exp,presupuesto_exp_%,duracion_media_sondeo_s,duracion_mediana_sondeo_s,rtt_previo_ms,rtt_durante_ms,alertas_A,alertas_B
+I,1,19:08:28,19:18:28,15.0,40,4.96,40,2.48,5.057,5.01,,,1,2
+I,2,20:23:37,20:33:37,15.0,39,4.84,40,2.48,4.971,5.008,,,1,4
+I,3,21:38:37,21:48:37,15.0,39,4.84,40,2.48,4.993,5.008,,,1,4
+II,1,22:53:54,23:04:16,15.0,0,0.0,41,2.54,2.132,1.922,0.285,1437.196,1,2
+II,2,00:09:40,00:19:49,15.0,0,0.0,40,2.48,2.116,1.897,0.276,743.961,1,2
+II,3,01:24:59,01:35:04,15.0,0,0.0,40,2.48,2.12,1.907,0.289,659.259,1,2

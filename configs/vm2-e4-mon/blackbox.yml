@@ -1,0 +1,10 @@
+modules:
+  https_e4:
+    prober: http
+    timeout: 5s
+    http:
+      method: GET
+      preferred_ip_protocol: ip4
+      fail_if_not_ssl: true
+      tls_config:
+        ca_file: /etc/prometheus/e4-web.crt

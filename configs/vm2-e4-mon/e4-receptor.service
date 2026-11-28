@@ -1,0 +1,11 @@
+[Unit]
+Description=E4 - Receptor de notificaciones de Alertmanager
+After=network.target
+
+[Service]
+User=prometheus
+ExecStart=/usr/bin/python3 /opt/e4/receptor.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

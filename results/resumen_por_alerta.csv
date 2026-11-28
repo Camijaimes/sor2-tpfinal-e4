@@ -1,0 +1,13 @@
+incidente,alerta,politica,episodios,detectados,deteccion_media_s,deteccion_min_s,deteccion_max_s,notificacion_media_s,apagado_medio_s
+I,A_Indisponibilidad,A,3,3,73.6,69.7,75.6,85.7,3.6
+I,A_LatenciaAlta,A,3,0,,,,,
+I,B_Disponibilidad_Lenta,B,3,2,77.0,77.0,77.1,90.2,1772.0
+I,B_Disponibilidad_Rapida,B,3,3,270.1,266.1,272.1,283.4,305.0
+I,B_Experiencia_Lenta,B,3,2,362.0,122.0,602.1,375.3,1749.4
+I,B_Experiencia_Rapida,B,3,3,500.1,491.1,512.1,513.3,300.0
+II,A_Indisponibilidad,A,3,0,,,,,
+II,A_LatenciaAlta,A,3,3,71.9,68.6,73.9,84.0,4.8
+II,B_Disponibilidad_Lenta,B,3,0,,,,,
+II,B_Disponibilidad_Rapida,B,3,0,,,,,
+II,B_Experiencia_Lenta,B,3,3,118.3,115.1,120.3,131.5,1736.3
+II,B_Experiencia_Rapida,B,3,3,508.3,505.1,510.3,521.5,296.3

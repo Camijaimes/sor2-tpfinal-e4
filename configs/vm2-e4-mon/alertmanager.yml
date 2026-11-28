@@ -1,0 +1,17 @@
+route:
+  receiver: e4
+  group_by: ['alertname', 'policy', 'sli']
+  group_wait: 0s
+  group_interval: 1m
+  repeat_interval: 4h
+
+receivers:
+  - name: e4
+    webhook_configs:
+      - url: http://127.0.0.1:5001/
+        send_resolved: true
+    telegram_configs:
+      - bot_token_file: /etc/prometheus/telegram_token
+        chat_id: <CHAT_ID>
+        send_resolved: true
+        parse_mode: HTML

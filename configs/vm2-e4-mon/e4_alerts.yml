@@ -1,0 +1,71 @@
+groups:
+  - name: e4_politica_A_umbral_fijo
+    rules:
+      - alert: A_Indisponibilidad
+        expr: probe_success{job="blackbox_https"} == 0
+        for: 60s
+        labels:
+          policy: A
+          sli: disponibilidad
+          severity: page
+        annotations:
+          summary: "Politica A: servicio HTTPS sin respuesta durante 60 s"
+      - alert: A_LatenciaAlta
+        expr: (probe_duration_seconds{job="blackbox_https"} > 0.5) and (probe_success{job="blackbox_https"} == 1)
+        for: 60s
+        labels:
+          policy: A
+          sli: experiencia
+          severity: page
+        annotations:
+          summary: "Politica A: duracion HTTPS mayor a 500 ms durante 60 s"
+
+  - name: e4_politica_B_burn_rate
+    rules:
+      - alert: B_Disponibilidad_Rapida
+        expr: e4:sli_disponibilidad:burnrate1h > 13.44 and e4:sli_disponibilidad:burnrate5m > 13.44
+        labels:
+          policy: B
+          sli: disponibilidad
+          window: 1h_5m
+          severity: page
+        annotations:
+          summary: "Politica B: burn rate de disponibilidad > 13,44 (1 h y 5 min)"
+      - alert: B_Disponibilidad_Lenta
+        expr: e4:sli_disponibilidad:burnrate6h > 5.6 and e4:sli_disponibilidad:burnrate30m > 5.6
+        labels:
+          policy: B
+          sli: disponibilidad
+          window: 6h_30m
+          severity: page
+        annotations:
+          summary: "Politica B: burn rate de disponibilidad > 5,6 (6 h y 30 min)"
+      - alert: B_Experiencia_Rapida
+        expr: e4:sli_experiencia:burnrate1h > 13.44 and e4:sli_experiencia:burnrate5m > 13.44
+        labels:
+          policy: B
+          sli: experiencia
+          window: 1h_5m
+          severity: page
+        annotations:
+          summary: "Politica B: burn rate de experiencia > 13,44 (1 h y 5 min)"
+      - alert: B_Experiencia_Lenta
+        expr: e4:sli_experiencia:burnrate6h > 5.6 and e4:sli_experiencia:burnrate30m > 5.6
+        labels:
+          policy: B
+          sli: experiencia
+          window: 6h_30m
+          severity: page
+        annotations:
+          summary: "Politica B: burn rate de experiencia > 5,6 (6 h y 30 min)"
+
+  - name: e4_meta
+    rules:
+      - alert: Monitor_SinDatos
+        expr: up{job="blackbox_https"} == 0 or absent(up{job="blackbox_https"})
+        for: 60s
+        labels:
+          policy: meta
+          severity: warning
+        annotations:
+          summary: "No llegan datos del sondeo: falla del monitoreo, no necesariamente del servicio"

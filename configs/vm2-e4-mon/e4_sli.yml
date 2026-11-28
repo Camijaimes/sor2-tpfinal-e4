@@ -1,0 +1,46 @@
+groups:
+  - name: e4_sli
+    rules:
+      # SLIs por sondeo (1 = bueno, 0 = malo) 
+      - record: e4:sli_disponibilidad:ok
+        expr: probe_success{job="blackbox_https"}
+      - record: e4:sli_experiencia:ok
+        expr: probe_success{job="blackbox_https"} * (probe_duration_seconds{job="blackbox_https"} < bool 0.5)
+
+      # Tasa de error por ventana: disponibilidad (SLO 99,5 %) 
+      - record: e4:sli_disponibilidad:error_ratio5m
+        expr: 1 - avg_over_time(e4:sli_disponibilidad:ok[5m])
+      - record: e4:sli_disponibilidad:error_ratio30m
+        expr: 1 - avg_over_time(e4:sli_disponibilidad:ok[30m])
+      - record: e4:sli_disponibilidad:error_ratio1h
+        expr: 1 - avg_over_time(e4:sli_disponibilidad:ok[1h])
+      - record: e4:sli_disponibilidad:error_ratio6h
+        expr: 1 - avg_over_time(e4:sli_disponibilidad:ok[6h])
+
+      # Tasa de error por ventana: experiencia (SLO 99 %)
+      - record: e4:sli_experiencia:error_ratio5m
+        expr: 1 - avg_over_time(e4:sli_experiencia:ok[5m])
+      - record: e4:sli_experiencia:error_ratio30m
+        expr: 1 - avg_over_time(e4:sli_experiencia:ok[30m])
+      - record: e4:sli_experiencia:error_ratio1h
+        expr: 1 - avg_over_time(e4:sli_experiencia:ok[1h])
+      - record: e4:sli_experiencia:error_ratio6h
+        expr: 1 - avg_over_time(e4:sli_experiencia:ok[6h])
+
+      # Burn rate = tasa de error / error permitido (1 - SLO) 
+      - record: e4:sli_disponibilidad:burnrate5m
+        expr: e4:sli_disponibilidad:error_ratio5m / 0.005
+      - record: e4:sli_disponibilidad:burnrate30m
+        expr: e4:sli_disponibilidad:error_ratio30m / 0.005
+      - record: e4:sli_disponibilidad:burnrate1h
+        expr: e4:sli_disponibilidad:error_ratio1h / 0.005
+      - record: e4:sli_disponibilidad:burnrate6h
+        expr: e4:sli_disponibilidad:error_ratio6h / 0.005
+      - record: e4:sli_experiencia:burnrate5m
+        expr: e4:sli_experiencia:error_ratio5m / 0.01
+      - record: e4:sli_experiencia:burnrate30m
+        expr: e4:sli_experiencia:error_ratio30m / 0.01
+      - record: e4:sli_experiencia:burnrate1h
+        expr: e4:sli_experiencia:error_ratio1h / 0.01
+      - record: e4:sli_experiencia:burnrate6h
+        expr: e4:sli_experiencia:error_ratio6h / 0.01
