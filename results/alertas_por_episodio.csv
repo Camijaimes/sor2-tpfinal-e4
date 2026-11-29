@@ -1,37 +1,37 @@
-incidente,rep,alerta,politica,sli,detectada,t_deteccion_s,t_notificacion_s,t_apagado_tras_restauracion_s,nota,hora_deteccion
-I,1,A_Indisponibilidad,A,disponibilidad,sí,69.7,81.7,9.6,,19:09:38
-I,1,A_LatenciaAlta,A,experiencia,no,,,,,
-I,1,B_Disponibilidad_Rapida,B,disponibilidad,sí,266.1,279.4,311.1,,19:12:54
-I,1,B_Disponibilidad_Lenta,B,disponibilidad,no,,,,,
-I,1,B_Experiencia_Rapida,B,experiencia,sí,491.1,504.3,296.1,,19:16:39
-I,1,B_Experiencia_Lenta,B,experiencia,no,,,,,
-I,2,A_Indisponibilidad,A,disponibilidad,sí,75.6,87.9,0.6,,20:24:53
-I,2,A_LatenciaAlta,A,experiencia,no,,,,,
-I,2,B_Disponibilidad_Rapida,B,disponibilidad,sí,272.1,285.4,302.0,,20:28:09
-I,2,B_Disponibilidad_Lenta,B,disponibilidad,sí,77.1,90.3,1772.0,,20:24:54
-I,2,B_Experiencia_Rapida,B,experiencia,sí,512.1,525.3,302.0,,20:32:09
-I,2,B_Experiencia_Lenta,B,experiencia,sí,602.1,615.5,1757.0,,20:33:39
-I,3,A_Indisponibilidad,A,disponibilidad,sí,75.5,87.5,0.5,,21:39:53
-I,3,A_LatenciaAlta,A,experiencia,no,,,,,
-I,3,B_Disponibilidad_Rapida,B,disponibilidad,sí,272.0,285.3,301.9,,21:43:09
-I,3,B_Disponibilidad_Lenta,B,disponibilidad,sí,77.0,90.2,1771.9,,21:39:54
-I,3,B_Experiencia_Rapida,B,experiencia,sí,497.0,510.4,301.9,,21:46:54
-I,3,B_Experiencia_Lenta,B,experiencia,sí,122.0,135.1,1741.9,,21:40:39
-II,1,A_Indisponibilidad,A,disponibilidad,no,,,,,
-II,1,A_LatenciaAlta,A,experiencia,sí,73.9,85.8,6.9,,22:55:08
-II,1,B_Disponibilidad_Rapida,B,disponibilidad,no,,,,,
-II,1,B_Disponibilidad_Lenta,B,disponibilidad,no,,,,,
-II,1,B_Experiencia_Rapida,B,experiencia,sí,510.3,523.5,293.4,,23:02:24
-II,1,B_Experiencia_Lenta,B,experiencia,sí,120.3,133.5,1733.4,,22:55:54
-II,2,A_Indisponibilidad,A,disponibilidad,no,,,,,
-II,2,A_LatenciaAlta,A,experiencia,sí,73.1,85.5,3.8,,00:10:53
-II,2,B_Disponibilidad_Rapida,B,disponibilidad,no,,,,,
-II,2,B_Disponibilidad_Lenta,B,disponibilidad,no,,,,,
-II,2,B_Experiencia_Rapida,B,experiencia,sí,509.5,522.7,290.3,,00:18:09
-II,2,B_Experiencia_Lenta,B,experiencia,sí,119.5,132.7,1730.3,,00:11:39
-II,3,A_Indisponibilidad,A,disponibilidad,no,,,,,
-II,3,A_LatenciaAlta,A,experiencia,sí,68.6,80.6,3.6,,01:26:08
-II,3,B_Disponibilidad_Rapida,B,disponibilidad,no,,,,,
-II,3,B_Disponibilidad_Lenta,B,disponibilidad,no,,,,,
-II,3,B_Experiencia_Rapida,B,experiencia,sí,505.1,518.2,305.1,,01:33:24
-II,3,B_Experiencia_Lenta,B,experiencia,sí,115.1,128.3,1745.1,,01:26:54
+incidente,rep,alerta,politica,sli,regla,detectada,hora_firing,t_deteccion_s,t_firing_prometheus_s,t_webhook_s,demora_webhook_s,t_apagado_tras_restauracion_s,t_apagado_tras_recuperacion_s,nota
+I,1,A_Indisponibilidad,A,disponibilidad,umbral 60 s,sí,19:09:38,69.7,69.7,81.7,12.0,9.6,1.5,
+I,1,A_LatenciaAlta,A,experiencia,umbral 60 s,no,,,,,,,,
+I,1,B_Disponibilidad_Rapida,B,disponibilidad,rápida 1h/5m,sí,19:12:54,266.1,266.1,279.4,13.3,311.1,302.9,
+I,1,B_Disponibilidad_Lenta,B,disponibilidad,lenta 6h/30m,no,,,,,,,,
+I,1,B_Experiencia_Rapida,B,experiencia,rápida 1h/5m,sí,19:16:39,491.1,491.1,504.3,13.2,296.1,287.9,
+I,1,B_Experiencia_Lenta,B,experiencia,lenta 6h/30m,no,,,,,,,,
+I,2,A_Indisponibilidad,A,disponibilidad,umbral 60 s,sí,20:24:53,75.6,75.6,87.9,12.2,0.6,0.6,
+I,2,A_LatenciaAlta,A,experiencia,umbral 60 s,no,,,,,,,,
+I,2,B_Disponibilidad_Rapida,B,disponibilidad,rápida 1h/5m,sí,20:28:09,272.1,272.1,285.4,13.3,302.0,302.0,
+I,2,B_Disponibilidad_Lenta,B,disponibilidad,lenta 6h/30m,sí,20:24:54,77.1,77.1,90.3,13.2,1772.0,1772.0,
+I,2,B_Experiencia_Rapida,B,experiencia,rápida 1h/5m,sí,20:32:09,512.1,512.1,525.3,13.2,302.0,302.0,
+I,2,B_Experiencia_Lenta,B,experiencia,lenta 6h/30m,sí,20:33:39,602.1,602.1,615.5,13.5,1757.0,1757.0,
+I,3,A_Indisponibilidad,A,disponibilidad,umbral 60 s,sí,21:39:53,75.5,75.5,87.5,12.0,0.5,-0.2,
+I,3,A_LatenciaAlta,A,experiencia,umbral 60 s,no,,,,,,,,
+I,3,B_Disponibilidad_Rapida,B,disponibilidad,rápida 1h/5m,sí,21:43:09,272.0,272.0,285.3,13.3,301.9,301.2,
+I,3,B_Disponibilidad_Lenta,B,disponibilidad,lenta 6h/30m,sí,21:39:54,77.0,77.0,90.2,13.2,1771.9,1771.2,
+I,3,B_Experiencia_Rapida,B,experiencia,rápida 1h/5m,sí,21:46:54,497.0,497.0,510.4,13.5,301.9,301.2,
+I,3,B_Experiencia_Lenta,B,experiencia,lenta 6h/30m,sí,21:40:39,122.0,122.0,135.1,13.2,1741.9,1741.2,
+II,1,A_Indisponibilidad,A,disponibilidad,umbral 60 s,no,,,,,,,,
+II,1,A_LatenciaAlta,A,experiencia,umbral 60 s,sí,22:55:08,73.9,73.9,85.8,12.0,6.9,1.7,
+II,1,B_Disponibilidad_Rapida,B,disponibilidad,rápida 1h/5m,no,,,,,,,,
+II,1,B_Disponibilidad_Lenta,B,disponibilidad,lenta 6h/30m,no,,,,,,,,
+II,1,B_Experiencia_Rapida,B,experiencia,rápida 1h/5m,sí,23:02:24,510.3,510.3,523.5,13.3,293.4,288.1,
+II,1,B_Experiencia_Lenta,B,experiencia,lenta 6h/30m,sí,22:55:54,120.3,120.3,133.5,13.2,1733.4,1728.1,
+II,2,A_Indisponibilidad,A,disponibilidad,umbral 60 s,no,,,,,,,,
+II,2,A_LatenciaAlta,A,experiencia,umbral 60 s,sí,00:10:53,73.1,73.1,85.5,12.5,3.8,1.7,
+II,2,B_Disponibilidad_Rapida,B,disponibilidad,rápida 1h/5m,no,,,,,,,,
+II,2,B_Disponibilidad_Lenta,B,disponibilidad,lenta 6h/30m,no,,,,,,,,
+II,2,B_Experiencia_Rapida,B,experiencia,rápida 1h/5m,sí,00:18:09,509.5,509.5,522.7,13.2,290.3,288.2,
+II,2,B_Experiencia_Lenta,B,experiencia,lenta 6h/30m,sí,00:11:39,119.5,119.5,132.7,13.2,1730.3,1728.2,
+II,3,A_Indisponibilidad,A,disponibilidad,umbral 60 s,no,,,,,,,,
+II,3,A_LatenciaAlta,A,experiencia,umbral 60 s,sí,01:26:08,68.6,68.6,80.6,12.0,3.6,1.8,
+II,3,B_Disponibilidad_Rapida,B,disponibilidad,rápida 1h/5m,no,,,,,,,,
+II,3,B_Disponibilidad_Lenta,B,disponibilidad,lenta 6h/30m,no,,,,,,,,
+II,3,B_Experiencia_Rapida,B,experiencia,rápida 1h/5m,sí,01:33:24,505.1,505.1,518.2,13.2,305.1,303.3,
+II,3,B_Experiencia_Lenta,B,experiencia,lenta 6h/30m,sí,01:26:54,115.1,115.1,128.3,13.2,1745.1,1743.3,

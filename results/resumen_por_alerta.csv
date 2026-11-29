@@ -1,13 +1,13 @@
-incidente,alerta,politica,episodios,detectados,deteccion_media_s,deteccion_min_s,deteccion_max_s,notificacion_media_s,apagado_medio_s
-I,A_Indisponibilidad,A,3,3,73.6,69.7,75.6,85.7,3.6
-I,A_LatenciaAlta,A,3,0,,,,,
-I,B_Disponibilidad_Lenta,B,3,2,77.0,77.0,77.1,90.2,1772.0
-I,B_Disponibilidad_Rapida,B,3,3,270.1,266.1,272.1,283.4,305.0
-I,B_Experiencia_Lenta,B,3,2,362.0,122.0,602.1,375.3,1749.4
-I,B_Experiencia_Rapida,B,3,3,500.1,491.1,512.1,513.3,300.0
-II,A_Indisponibilidad,A,3,0,,,,,
-II,A_LatenciaAlta,A,3,3,71.9,68.6,73.9,84.0,4.8
-II,B_Disponibilidad_Lenta,B,3,0,,,,,
-II,B_Disponibilidad_Rapida,B,3,0,,,,,
-II,B_Experiencia_Lenta,B,3,3,118.3,115.1,120.3,131.5,1736.3
-II,B_Experiencia_Rapida,B,3,3,508.3,505.1,510.3,521.5,296.3
+incidente,alerta,politica,regla,episodios,detectados,deteccion_media_s,deteccion_min_s,deteccion_max_s,demora_webhook_media_s,apagado_tras_restauracion_medio_s,apagado_tras_recuperacion_medio_s
+I,A_Indisponibilidad,A,umbral 60 s,3,3,73.6,69.7,75.6,12.1,3.6,0.6
+I,A_LatenciaAlta,A,umbral 60 s,3,0,,,,,,
+I,B_Disponibilidad_Lenta,B,lenta 6h/30m,3,2,77.0,77.0,77.1,13.2,1772.0,1771.6
+I,B_Disponibilidad_Rapida,B,rápida 1h/5m,3,3,270.1,266.1,272.1,13.3,305.0,302.0
+I,B_Experiencia_Lenta,B,lenta 6h/30m,3,2,362.0,122.0,602.1,13.4,1749.4,1749.1
+I,B_Experiencia_Rapida,B,rápida 1h/5m,3,3,500.1,491.1,512.1,13.3,300.0,297.0
+II,A_Indisponibilidad,A,umbral 60 s,3,0,,,,,,
+II,A_LatenciaAlta,A,umbral 60 s,3,3,71.9,68.6,73.9,12.2,4.8,1.7
+II,B_Disponibilidad_Lenta,B,lenta 6h/30m,3,0,,,,,,
+II,B_Disponibilidad_Rapida,B,rápida 1h/5m,3,0,,,,,,
+II,B_Experiencia_Lenta,B,lenta 6h/30m,3,3,118.3,115.1,120.3,13.2,1736.3,1733.2
+II,B_Experiencia_Rapida,B,rápida 1h/5m,3,3,508.3,505.1,510.3,13.2,296.3,293.2

@@ -1,0 +1,13 @@
+incidente,rep,politica,sli_afectado,primera_alerta,regla,t_deteccion_s
+I,1,A,disponibilidad,A_Indisponibilidad,umbral 60 s,69.7
+I,1,B,disponibilidad,B_Disponibilidad_Rapida,rápida 1h/5m,266.1
+I,2,A,disponibilidad,A_Indisponibilidad,umbral 60 s,75.6
+I,2,B,disponibilidad,B_Disponibilidad_Lenta,lenta 6h/30m,77.1
+I,3,A,disponibilidad,A_Indisponibilidad,umbral 60 s,75.5
+I,3,B,disponibilidad,B_Disponibilidad_Lenta,lenta 6h/30m,77.0
+II,1,A,experiencia,A_LatenciaAlta,umbral 60 s,73.9
+II,1,B,experiencia,B_Experiencia_Lenta,lenta 6h/30m,120.3
+II,2,A,experiencia,A_LatenciaAlta,umbral 60 s,73.1
+II,2,B,experiencia,B_Experiencia_Lenta,lenta 6h/30m,119.5
+II,3,A,experiencia,A_LatenciaAlta,umbral 60 s,68.6
+II,3,B,experiencia,B_Experiencia_Lenta,lenta 6h/30m,115.1

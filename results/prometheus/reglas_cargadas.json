@@ -1,0 +1,425 @@
+{
+ "groups": [
+  {
+   "name": "e4_meta",
+   "file": "/etc/prometheus/rules/e4_alerts.yml",
+   "rules": [
+    {
+     "state": "inactive",
+     "name": "Monitor_SinDatos",
+     "query": "up{job=\"blackbox_https\"} == 0 or absent(up{job=\"blackbox_https\"})",
+     "duration": 60,
+     "keepFiringFor": 0,
+     "labels": {
+      "policy": "meta",
+      "severity": "warning"
+     },
+     "annotations": {
+      "summary": "No llegan datos del sondeo: falla del monitoreo, no necesariamente del servicio"
+     },
+     "alerts": [],
+     "health": "ok",
+     "evaluationTime": 0.000199084,
+     "lastEvaluation": "2026-11-29T15:05:05.081724997-03:00",
+     "type": "alerting"
+    }
+   ],
+   "interval": 15,
+   "limit": 0,
+   "evaluationTime": 0.000215996,
+   "lastEvaluation": "2026-11-29T15:05:05.081711812-03:00"
+  },
+  {
+   "name": "e4_politica_A_umbral_fijo",
+   "file": "/etc/prometheus/rules/e4_alerts.yml",
+   "rules": [
+    {
+     "state": "firing",
+     "name": "A_Indisponibilidad",
+     "query": "probe_success{job=\"blackbox_https\"} == 0",
+     "duration": 60,
+     "keepFiringFor": 0,
+     "labels": {
+      "policy": "A",
+      "severity": "page",
+      "sli": "disponibilidad"
+     },
+     "annotations": {
+      "summary": "Politica A: servicio HTTPS sin respuesta durante 60 s"
+     },
+     "alerts": [
+      {
+       "labels": {
+        "alertname": "A_Indisponibilidad",
+        "instance": "https://192.168.56.10",
+        "job": "blackbox_https",
+        "policy": "A",
+        "service": "e4-web",
+        "severity": "page",
+        "sli": "disponibilidad"
+       },
+       "annotations": {
+        "summary": "Politica A: servicio HTTPS sin respuesta durante 60 s"
+       },
+       "state": "firing",
+       "activeAt": "2026-11-29T18:02:23.241042861Z",
+       "value": "0e+00"
+      }
+     ],
+     "health": "ok",
+     "evaluationTime": 0.000541257,
+     "lastEvaluation": "2026-11-29T15:05:10.015803529-03:00",
+     "type": "alerting"
+    },
+    {
+     "state": "inactive",
+     "name": "A_LatenciaAlta",
+     "query": "(probe_duration_seconds{job=\"blackbox_https\"} > 0.5) and (probe_success{job=\"blackbox_https\"} == 1)",
+     "duration": 60,
+     "keepFiringFor": 0,
+     "labels": {
+      "policy": "A",
+      "severity": "page",
+      "sli": "experiencia"
+     },
+     "annotations": {
+      "summary": "Politica A: duracion HTTPS mayor a 500 ms durante 60 s"
+     },
+     "alerts": [],
+     "health": "ok",
+     "evaluationTime": 0.00020231,
+     "lastEvaluation": "2026-11-29T15:05:10.016367299-03:00",
+     "type": "alerting"
+    }
+   ],
+   "interval": 15,
+   "limit": 0,
+   "evaluationTime": 0.000793061,
+   "lastEvaluation": "2026-11-29T15:05:10.015779644-03:00"
+  },
+  {
+   "name": "e4_politica_B_burn_rate",
+   "file": "/etc/prometheus/rules/e4_alerts.yml",
+   "rules": [
+    {
+     "state": "firing",
+     "name": "B_Disponibilidad_Rapida",
+     "query": "e4:sli_disponibilidad:burnrate1h > 13.44 and e4:sli_disponibilidad:burnrate5m > 13.44",
+     "duration": 0,
+     "keepFiringFor": 0,
+     "labels": {
+      "policy": "B",
+      "severity": "page",
+      "sli": "disponibilidad",
+      "window": "1h_5m"
+     },
+     "annotations": {
+      "summary": "Politica B: burn rate de disponibilidad > 13,44 (1 h y 5 min)"
+     },
+     "alerts": [
+      {
+       "labels": {
+        "alertname": "B_Disponibilidad_Rapida",
+        "instance": "https://192.168.56.10",
+        "job": "blackbox_https",
+        "policy": "B",
+        "service": "e4-web",
+        "severity": "page",
+        "sli": "disponibilidad",
+        "window": "1h_5m"
+       },
+       "annotations": {
+        "summary": "Politica B: burn rate de disponibilidad > 13,44 (1 h y 5 min)"
+       },
+       "state": "firing",
+       "activeAt": "2026-11-29T18:02:24.677164334Z",
+       "value": "2e+02"
+      }
+     ],
+     "health": "ok",
+     "evaluationTime": 0.00042595,
+     "lastEvaluation": "2026-11-29T15:05:11.483536438-03:00",
+     "type": "alerting"
+    },
+    {
+     "state": "firing",
+     "name": "B_Disponibilidad_Lenta",
+     "query": "e4:sli_disponibilidad:burnrate6h > 5.6 and e4:sli_disponibilidad:burnrate30m > 5.6",
+     "duration": 0,
+     "keepFiringFor": 0,
+     "labels": {
+      "policy": "B",
+      "severity": "page",
+      "sli": "disponibilidad",
+      "window": "6h_30m"
+     },
+     "annotations": {
+      "summary": "Politica B: burn rate de disponibilidad > 5,6 (6 h y 30 min)"
+     },
+     "alerts": [
+      {
+       "labels": {
+        "alertname": "B_Disponibilidad_Lenta",
+        "instance": "https://192.168.56.10",
+        "job": "blackbox_https",
+        "policy": "B",
+        "service": "e4-web",
+        "severity": "page",
+        "sli": "disponibilidad",
+        "window": "6h_30m"
+       },
+       "annotations": {
+        "summary": "Politica B: burn rate de disponibilidad > 5,6 (6 h y 30 min)"
+       },
+       "state": "firing",
+       "activeAt": "2026-11-29T18:02:24.677164334Z",
+       "value": "2e+02"
+      }
+     ],
+     "health": "ok",
+     "evaluationTime": 0.000229471,
+     "lastEvaluation": "2026-11-29T15:05:11.483967799-03:00",
+     "type": "alerting"
+    },
+    {
+     "state": "firing",
+     "name": "B_Experiencia_Rapida",
+     "query": "e4:sli_experiencia:burnrate1h > 13.44 and e4:sli_experiencia:burnrate5m > 13.44",
+     "duration": 0,
+     "keepFiringFor": 0,
+     "labels": {
+      "policy": "B",
+      "severity": "page",
+      "sli": "experiencia",
+      "window": "1h_5m"
+     },
+     "annotations": {
+      "summary": "Politica B: burn rate de experiencia > 13,44 (1 h y 5 min)"
+     },
+     "alerts": [
+      {
+       "labels": {
+        "alertname": "B_Experiencia_Rapida",
+        "instance": "https://192.168.56.10",
+        "job": "blackbox_https",
+        "policy": "B",
+        "service": "e4-web",
+        "severity": "page",
+        "sli": "experiencia",
+        "window": "1h_5m"
+       },
+       "annotations": {
+        "summary": "Politica B: burn rate de experiencia > 13,44 (1 h y 5 min)"
+       },
+       "state": "firing",
+       "activeAt": "2026-11-29T18:02:24.677164334Z",
+       "value": "1e+02"
+      }
+     ],
+     "health": "ok",
+     "evaluationTime": 0.000248728,
+     "lastEvaluation": "2026-11-29T15:05:11.484199875-03:00",
+     "type": "alerting"
+    },
+    {
+     "state": "firing",
+     "name": "B_Experiencia_Lenta",
+     "query": "e4:sli_experiencia:burnrate6h > 5.6 and e4:sli_experiencia:burnrate30m > 5.6",
+     "duration": 0,
+     "keepFiringFor": 0,
+     "labels": {
+      "policy": "B",
+      "severity": "page",
+      "sli": "experiencia",
+      "window": "6h_30m"
+     },
+     "annotations": {
+      "summary": "Politica B: burn rate de experiencia > 5,6 (6 h y 30 min)"
+     },
+     "alerts": [
+      {
+       "labels": {
+        "alertname": "B_Experiencia_Lenta",
+        "instance": "https://192.168.56.10",
+        "job": "blackbox_https",
+        "policy": "B",
+        "service": "e4-web",
+        "severity": "page",
+        "sli": "experiencia",
+        "window": "6h_30m"
+       },
+       "annotations": {
+        "summary": "Politica B: burn rate de experiencia > 5,6 (6 h y 30 min)"
+       },
+       "state": "firing",
+       "activeAt": "2026-11-29T18:02:24.677164334Z",
+       "value": "1e+02"
+      }
+     ],
+     "health": "ok",
+     "evaluationTime": 0.000134633,
+     "lastEvaluation": "2026-11-29T15:05:11.484450216-03:00",
+     "type": "alerting"
+    }
+   ],
+   "interval": 15,
+   "limit": 0,
+   "evaluationTime": 0.001063158,
+   "lastEvaluation": "2026-11-29T15:05:11.483523675-03:00"
+  },
+  {
+   "name": "e4_sli",
+   "file": "/etc/prometheus/rules/e4_sli.yml",
+   "rules": [
+    {
+     "name": "e4:sli_disponibilidad:ok",
+     "query": "probe_success{job=\"blackbox_https\"}",
+     "health": "ok",
+     "evaluationTime": 0.000193113,
+     "lastEvaluation": "2026-11-29T15:05:15.600163561-03:00",
+     "type": "recording"
+    },
+    {
+     "name": "e4:sli_experiencia:ok",
+     "query": "probe_success{job=\"blackbox_https\"} * (probe_duration_seconds{job=\"blackbox_https\"} < bool 0.5)",
+     "health": "ok",
+     "evaluationTime": 0.000131167,
+     "lastEvaluation": "2026-11-29T15:05:15.600362414-03:00",
+     "type": "recording"
+    },
+    {
+     "name": "e4:sli_disponibilidad:error_ratio5m",
+     "query": "1 - avg_over_time(e4:sli_disponibilidad:ok[5m])",
+     "health": "ok",
+     "evaluationTime": 9.576e-05,
+     "lastEvaluation": "2026-11-29T15:05:15.600495865-03:00",
+     "type": "recording"
+    },
+    {
+     "name": "e4:sli_disponibilidad:error_ratio30m",
+     "query": "1 - avg_over_time(e4:sli_disponibilidad:ok[30m])",
+     "health": "ok",
+     "evaluationTime": 6.5092e-05,
+     "lastEvaluation": "2026-11-29T15:05:15.60059405-03:00",
+     "type": "recording"
+    },
+    {
+     "name": "e4:sli_disponibilidad:error_ratio1h",
+     "query": "1 - avg_over_time(e4:sli_disponibilidad:ok[1h])",
+     "health": "ok",
+     "evaluationTime": 4.6407e-05,
+     "lastEvaluation": "2026-11-29T15:05:15.600660735-03:00",
+     "type": "recording"
+    },
+    {
+     "name": "e4:sli_disponibilidad:error_ratio6h",
+     "query": "1 - avg_over_time(e4:sli_disponibilidad:ok[6h])",
+     "health": "ok",
+     "evaluationTime": 6.4442e-05,
+     "lastEvaluation": "2026-11-29T15:05:15.600708254-03:00",
+     "type": "recording"
+    },
+    {
+     "name": "e4:sli_experiencia:error_ratio5m",
+     "query": "1 - avg_over_time(e4:sli_experiencia:ok[5m])",
+     "health": "ok",
+     "evaluationTime": 6.1736e-05,
+     "lastEvaluation": "2026-11-29T15:05:15.600774489-03:00",
+     "type": "recording"
+    },
+    {
+     "name": "e4:sli_experiencia:error_ratio30m",
+     "query": "1 - avg_over_time(e4:sli_experiencia:ok[30m])",
+     "health": "ok",
+     "evaluationTime": 7.5883e-05,
+     "lastEvaluation": "2026-11-29T15:05:15.600837387-03:00",
+     "type": "recording"
+    },
+    {
+     "name": "e4:sli_experiencia:error_ratio1h",
+     "query": "1 - avg_over_time(e4:sli_experiencia:ok[1h])",
+     "health": "ok",
+     "evaluationTime": 5.9462e-05,
+     "lastEvaluation": "2026-11-29T15:05:15.600915093-03:00",
+     "type": "recording"
+    },
+    {
+     "name": "e4:sli_experiencia:error_ratio6h",
+     "query": "1 - avg_over_time(e4:sli_experiencia:ok[6h])",
+     "health": "ok",
+     "evaluationTime": 0.000126808,
+     "lastEvaluation": "2026-11-29T15:05:15.600976929-03:00",
+     "type": "recording"
+    },
+    {
+     "name": "e4:sli_disponibilidad:burnrate5m",
+     "query": "e4:sli_disponibilidad:error_ratio5m / 0.005",
+     "health": "ok",
+     "evaluationTime": 0.000140925,
+     "lastEvaluation": "2026-11-29T15:05:15.601105471-03:00",
+     "type": "recording"
+    },
+    {
+     "name": "e4:sli_disponibilidad:burnrate30m",
+     "query": "e4:sli_disponibilidad:error_ratio30m / 0.005",
+     "health": "ok",
+     "evaluationTime": 4.1848e-05,
+     "lastEvaluation": "2026-11-29T15:05:15.60124829-03:00",
+     "type": "recording"
+    },
+    {
+     "name": "e4:sli_disponibilidad:burnrate1h",
+     "query": "e4:sli_disponibilidad:error_ratio1h / 0.005",
+     "health": "ok",
+     "evaluationTime": 3.3543e-05,
+     "lastEvaluation": "2026-11-29T15:05:15.601291481-03:00",
+     "type": "recording"
+    },
+    {
+     "name": "e4:sli_disponibilidad:burnrate6h",
+     "query": "e4:sli_disponibilidad:error_ratio6h / 0.005",
+     "health": "ok",
+     "evaluationTime": 6.7466e-05,
+     "lastEvaluation": "2026-11-29T15:05:15.601326517-03:00",
+     "type": "recording"
+    },
+    {
+     "name": "e4:sli_experiencia:burnrate5m",
+     "query": "e4:sli_experiencia:error_ratio5m / 0.01",
+     "health": "ok",
+     "evaluationTime": 3.711e-05,
+     "lastEvaluation": "2026-11-29T15:05:15.601395446-03:00",
+     "type": "recording"
+    },
+    {
+     "name": "e4:sli_experiencia:burnrate30m",
+     "query": "e4:sli_experiencia:error_ratio30m / 0.01",
+     "health": "ok",
+     "evaluationTime": 5.9271e-05,
+     "lastEvaluation": "2026-11-29T15:05:15.601433588-03:00",
+     "type": "recording"
+    },
+    {
+     "name": "e4:sli_experiencia:burnrate1h",
+     "query": "e4:sli_experiencia:error_ratio1h / 0.01",
+     "health": "ok",
+     "evaluationTime": 4.2069e-05,
+     "lastEvaluation": "2026-11-29T15:05:15.601495444-03:00",
+     "type": "recording"
+    },
+    {
+     "name": "e4:sli_experiencia:burnrate6h",
+     "query": "e4:sli_experiencia:error_ratio6h / 0.01",
+     "health": "ok",
+     "evaluationTime": 5.4372e-05,
+     "lastEvaluation": "2026-11-29T15:05:15.601538635-03:00",
+     "type": "recording"
+    }
+   ],
+   "interval": 15,
+   "limit": 0,
+   "evaluationTime": 0.001443754,
+   "lastEvaluation": "2026-11-29T15:05:15.600151778-03:00"
+  }
+ ]
+}

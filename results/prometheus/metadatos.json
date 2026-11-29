@@ -1,0 +1,44 @@
+{
+ "exportado": "2026-11-29T15:05:16.360768-03:00",
+ "rango_exportado": [
+  "2026-11-26T19:46:07-03:00",
+  "2026-11-28T05:00:00-03:00"
+ ],
+ "tsdb_primer_dato": "2026-11-26T19:46:07-03:00",
+ "version": {
+  "version": "2.53.5+ds1",
+  "revision": "2.53.5+ds1-3",
+  "branch": "debian/sid",
+  "buildUser": "team+pkg-go@tracker.debian.org",
+  "buildDate": "20251231-19:01:34",
+  "goVersion": "go1.25.0"
+ },
+ "retencion": "0s",
+ "series": {
+  "probe_success": {
+   "selector": "probe_success{job=\"blackbox_https\"}",
+   "muestras": 7644,
+   "primera_muestra": "2026-11-26T19:51:55.111000-03:00"
+  },
+  "probe_duration_seconds": {
+   "selector": "probe_duration_seconds{job=\"blackbox_https\"}",
+   "muestras": 7644,
+   "primera_muestra": "2026-11-26T19:51:55.111000-03:00"
+  },
+  "up_blackbox": {
+   "selector": "up{job=\"blackbox_https\"}",
+   "muestras": 7644,
+   "primera_muestra": "2026-11-26T19:51:55.111000-03:00"
+  },
+  "reglas_e4": {
+   "selector": "{__name__=~\"e4:.+\"}",
+   "muestras": 137186,
+   "primera_muestra": "2026-11-26T19:58:13.820000-03:00"
+  },
+  "alertas_estado": {
+   "selector": "ALERTS",
+   "muestras": 1558,
+   "primera_muestra": "2026-11-26T20:32:53.241000-03:00"
+  }
+ }
+}

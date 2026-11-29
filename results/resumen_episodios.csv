@@ -1,7 +1,7 @@
-incidente,rep,inyeccion,restauracion,primera_evidencia_s,sondeos_fallidos_disp,presupuesto_disp_%,sondeos_no_satisf_exp,presupuesto_exp_%,duracion_media_sondeo_s,duracion_mediana_sondeo_s,rtt_previo_ms,rtt_durante_ms,alertas_A,alertas_B
-I,1,19:08:28,19:18:28,15.0,40,4.96,40,2.48,5.057,5.01,,,1,2
-I,2,20:23:37,20:33:37,15.0,39,4.84,40,2.48,4.971,5.008,,,1,4
-I,3,21:38:37,21:48:37,15.0,39,4.84,40,2.48,4.993,5.008,,,1,4
-II,1,22:53:54,23:04:16,15.0,0,0.0,41,2.54,2.132,1.922,0.285,1437.196,1,2
-II,2,00:09:40,00:19:49,15.0,0,0.0,40,2.48,2.116,1.897,0.276,743.961,1,2
-II,3,01:24:59,01:35:04,15.0,0,0.0,40,2.48,2.12,1.907,0.289,659.259,1,2
+incidente,rep,inyeccion,restauracion,duracion_falla_s,primera_evidencia_s,hora_primera_evidencia,primera_evidencia_completa_s,recuperacion_servicio_s,sondeos_en_episodio,cobertura_episodio_%,cobertura_1h_previa_%,cobertura_6h_previa_%,burnrate6h_disp_al_inyectar,burnrate6h_exp_al_inyectar,historial_previo_h,sondeos_fallidos_disp,presupuesto_disp_%,sondeos_no_satisf_exp,presupuesto_exp_%,duracion_media_sondeo_s,duracion_mediana_sondeo_s,rtt_previo_ms,rtt_durante_ms,alertas_A,alertas_B,calidad_datos
+I,1,19:08:28,19:18:28,600.0,7.8,19:08:36,12.8,8.1,40,100.0,100.0,100.0,0.0,0.21,23.3,40,4.96,40,2.48,5.057,5.01,,,1,2,ok
+I,2,20:23:37,20:33:37,600.0,13.8,20:23:51,18.8,0.0,40,100.0,100.0,100.0,5.55,2.91,24.5,39,4.84,40,2.48,4.971,5.008,,,1,4,ok
+I,3,21:38:37,21:48:37,600.1,13.7,21:38:51,18.7,0.7,40,100.0,100.0,100.0,10.96,5.69,25.8,39,4.84,40,2.48,4.993,5.008,,,1,4,ok
+II,1,22:53:54,23:04:16,621.9,12.1,22:54:06,13.9,5.2,41,98.9,100.0,100.0,16.38,8.47,27.0,0,0.0,41,2.54,2.132,1.922,0.285,1437.196,1,2,ok
+II,2,00:09:40,00:19:49,609.2,11.3,00:09:51,13.7,2.1,40,98.5,100.0,100.0,16.38,11.31,28.3,0,0.0,40,2.48,2.116,1.897,0.276,743.961,1,2,ok
+II,3,01:24:59,01:35:04,605.0,6.8,01:25:06,9.9,1.8,40,99.2,100.0,100.0,10.83,11.24,29.6,0,0.0,40,2.48,2.12,1.907,0.289,659.259,1,2,ok
